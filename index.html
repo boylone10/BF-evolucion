@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BF evolucion — Acesso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bg-particulas" aria-hidden="true"></canvas>
+
+  <main class="container">
+    <header class="cabecalho">
+      <div class="marca">
+        <div class="logo">BF</div>
+        <div class="titulo">
+          <h1>BF evolucion</h1>
+          <p class="sub">seja bem-vindo(a) ao nosso site</p>
+        </div>
+      </div>
+      <nav class="abas" role="tablist" aria-label="Navegação de autenticação">
+        <button class="aba ativa" data-alvo="#aba-cadastrar" role="tab" aria-selected="true">Cadastrar</button>
+        <button class="aba" data-alvo="#aba-entrar" role="tab" aria-selected="false">Entrar</button>
+      </nav>
+    </header>
+
+    <section class="cartao">
+      <div id="aba-cadastrar" class="conteudo-aba ativa" role="tabpanel">
+        <form id="form-cadastro" novalidate>
+          <div class="campo">
+            <label for="cad-email">E-mail</label>
+            <input id="cad-email" name="email" type="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+            <small class="erro" data-erro="email"></small>
+          </div>
+          <div class="campo">
+            <label for="cad-nome">Nome completo</label>
+            <input id="cad-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required>
+            <small class="erro" data-erro="nome"></small>
+          </div>
+          <div class="campo senha-campo">
+            <label for="cad-senha">Senha</label>
+            <input id="cad-senha" name="senha" type="password" placeholder="Crie uma senha forte" autocomplete="new-password" required>
+            <button type="button" class="toggle-senha" aria-label="Mostrar ou ocultar senha">👁️</button>
+            <small class="dica-senha">Mínimo 8 caracteres, use letras, números e símbolos</small>
+            <small class="erro" data-erro="senha"></small>
+          </div>
+          <button type="submit" class="btn primario">Criar conta</button>
+        </form>
+        <div id="pos-cadastro" class="pos-cadastro oculto">
+          <h3>Conta criada com sucesso!</h3>
+          <p>Este é o seu ID único. Guarde com segurança — você vai utilizá-lo para entrar.</p>
+          <div class="id-bloco">
+            <code id="id-gerado"></code>
+            <button id="copiar-id" class="btn secundario pequeno">Copiar ID</button>
+          </div>
+          <button class="btn primario" data-mudar-aba="#aba-entrar">Ir para o login</button>
+        </div>
+      </div>
+
+      <div id="aba-entrar" class="conteudo-aba" role="tabpanel" aria-hidden>
+        <form id="form-login" novalidate>
+          <div class="campo">
+            <label for="login-id">ID do usuário</label>
+            <input id="login-id" name="id" type="text" placeholder="Cole seu ID aqui" autocomplete="username" required>
+            <small class="erro" data-erro="login-id"></small>
+          </div>
+          <div class="campo senha-campo">
+            <label for="login-senha">Senha</label>
+            <input id="login-senha" name="senha" type="password" placeholder="Sua senha" autocomplete="current-password" required>
+            <button type="button" class="toggle-senha" aria-label="Mostrar ou ocultar senha">👁️</button>
+            <small class="erro" data-erro="login-senha"></small>
+          </div>
+          <button type="submit" class="btn primario">Entrar</button>
+          <p class="texto-menor dica-id">Esqueceu o ID? Entre pelo e-mail para recuperá-lo.</p>
+          <div class="recuperacao">
+            <input id="rec-email" type="email" placeholder="E-mail cadastrado">
+            <button id="btn-recuperar" type="button" class="btn secundario pequeno">Recuperar ID</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="painel" class="painel oculto" aria-live="polite">
+      <div class="painel-topo">
+        <h2>Bem-vindo(a), <span id="usuario-nome"></span>!</h2>
+        <button id="btn-sair" class="btn fantasma">Sair</button>
+      </div>
+      <div class="painel-corpo">
+        <div class="cartao-info">
+          <h3>Seus dados</h3>
+          <ul class="lista-dados">
+            <li><strong>ID:</strong> <code id="info-id"></code> <button id="copiar-id-painel" class="btn secundario pequeno">Copiar</button></li>
+            <li><strong>E-mail:</strong> <span id="info-email"></span></li>
+            <li><strong>Nome:</strong> <span id="info-nome"></span></li>
+            <li><strong>Criado em:</strong> <span id="info-criado"></span></li>
+          </ul>
+        </div>
+        <div class="cartao-info">
+          <h3>Segurança</h3>
+          <p>Sua senha é armazenada com hash SHA-256 no seu navegador (não mantemos a senha em texto puro).</p>
+          <button id="btn-redefinir" class="btn perigo">Redefinir senha</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html> 
